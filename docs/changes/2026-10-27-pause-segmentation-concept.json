@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-27-pause-segmentation-concept",
+  "summary": "Reines Umsetzungskonzept für eine nach Aufnahmeende per Transkribieren gestartete Pausensegmentierung: Ziel 25 Sekunden, harte Grenze 29 Sekunden, vollständige Listenbildung vor jeder Erkennung. Konzept enthält lokale Segmentaktionen, Original- und Altbestandsschutz, Daten-/Präzisionsverträge, geplante Dokumentationsfortschreibung und Abnahmefälle. Keine Implementierung und keine Änderung der Anwendungsquellen.",
+  "affectedIds": [
+    "LOP-DOC-0016",
+    "LOP-DOC-0018"
+  ],
+  "rules": [
+    "LOP-RULE-0001",
+    "LOP-RULE-0002",
+    "LOP-RULE-0004",
+    "LOP-RULE-0005",
+    "LOP-RULE-0006"
+  ],
+  "documentation": [
+    {
+      "path": "docs/SEGMENTATION_CONCEPT.md",
+      "decision": "Neues Dokument mit status=proposed und ausdrücklich noch nicht implementierten Sollverträgen. Fachliche Regeln, Randfälle, betroffene IDs, eingeschränktes Verbinden als Strukturaktion, Migration/Sicherung von Altbestand, Dokumentationsmatrix und Prüfplan zusammenhängend beschrieben. Analyseparameter sind Vorschläge und keine behauptete Qualitätsabnahme."
+    },
+    {
+      "path": "README.md",
+      "decision": "Nur Referenz und als geplant gekennzeichneten Einstiegslink ergänzt. Bestehende Bedienbeschreibung nicht als bereits umgesetzt umgeschrieben."
+    },
+    {
+      "path": "docs/registry.json",
+      "decision": "LOP-DOC-0018 mit npm run docs:id -- DOC reserviert und nach Anlage der Definition aktiviert. Aktive Dokumentidentität bedeutet keine implementierte Funktion. Keine IDs für spekulative künftige Codebausteine reserviert."
+    },
+    {
+      "path": "docs/generated/code-index.json",
+      "decision": "Mit docs:generate geprüft und erzeugt; unverändert 191 Codeeinträge in 23 Modulen, keine manuelle Indexänderung."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "decision": "Ist-Zustand unverändert; gezielte spätere Fortschreibung im Konzept festgelegt."
+    },
+    {
+      "path": "docs/DATA_AND_STORAGE.md",
+      "decision": "Ist-Vertrag unverändert. Konzept benennt optionale Metadaten, Präzisionsänderung und kompatiblen Altbestandspfad ausdrücklich als künftige Änderungen."
+    },
+    {
+      "path": "docs/WORKFLOWS.md",
+      "decision": "Bestehende Abläufe unverändert; künftige Änderungen an Aufnahme, Transkription, Bearbeitung und Restore im Konzept den FLOW-IDs zugeordnet."
+    },
+    {
+      "path": "docs/UI_CONTRACT.md",
+      "decision": "Keine UI implementiert. Geplante Status-/Leerlisten-/Sperrzustände und Konflikt der Ein-Segment-Regel mit ausdrücklichem Verbinden im Konzept offengelegt."
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "decision": "Keine bereits umgesetzte Architekturentscheidung behauptet; künftige ADR-Inhalte im Konzept beschrieben."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "decision": "Bestehender Abnahmevertrag unverändert. Neue Testfälle sind im Konzept geplant und werden erst bei Implementierung in die betroffenen Testabschnitte übernommen."
+    },
+    {
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "decision": "Keine bestehenden Befunde als behoben markiert. Konzept nennt spätere Nachweise für Restore-/Undo-Rennen und Grenzen der Pausenerkennung."
+    }
+  ],
+  "verification": [
+    {
+      "check": "Quell-, Vertrags- und Konzeptprüfung",
+      "result": "Ladepfad, Redux-Vollaufnahme-Segment, Listenrenderer, interne 25-s-Transkription, Segmentvalidator und Schema-2-Persistenz gelesen. Zielwert/Obergrenze, relative Fenstersuche, Pausenmitte, Rückfall, Restbehandlung, Commit vor Modellstart, Daten-/Originalschutz und spätere Dokumentationspflichten inhaltlich abgeglichen."
+    },
+    {
+      "check": "npm run docs:check vor Änderungen",
+      "result": "Erfolgreich: 191 Einträge ohne offene Reviews. Der erste Aufruf über die lokale npm-Startdatei scheiterte an einem falschen globalen npm-Pfad; für folgende Prüfprozesse wurde ausschließlich deren npm_config_prefix auf C:\\Program Files\\nodejs gesetzt. Keine globale Konfiguration oder Projektabhängigkeit geändert."
+    },
+    {
+      "check": "npm run docs:generate / npm run docs:impact / npm run docs:check vor Bestätigung",
+      "result": "Generierung erfolgreich: 191 Einträge in 23 Modulen. Impact enthält ausschließlich LOP-DOC-0016 und LOP-DOC-0018. docs:check meldete vor docs:ack ausschließlich das erforderliche Review dieser beiden Dokumente; dieser Zwischenstand war noch kein bestandener Abschlusscheck."
+    },
+    {
+      "check": "npm test",
+      "result": "35 von 35 bestehenden Tests bestanden. Keine neuen Tests und kein neuer Segmentierungsalgorithmus implementiert; die Tests beweisen keine Funktion des Konzepts."
+    },
+    {
+      "check": "SHA-256-Vergleich vor und nach Dokumenterstellung",
+      "result": "Alle Dateien unter src/, scripts/, tests/ und docs/baseline/ byteidentisch zum Stand vor dieser Dokumentationsänderung. Keine Anwendungsquellen oder historischen Baselines geändert."
+    },
+    {
+      "check": "npm run check nach docs:ack",
+      "result": "Erfolgreich mit Exitcode 0: Dokumentationsprüfung mit 191 Einträgen, 35/35 Tests bestanden und Vite-Produktionsbuild mit 1016 Modulen erfolgreich. Der vorgeschriebene Build hat dist/ aus den unveränderten Anwendungsquellen neu erzeugt. Diese Prüfung bestätigt den bestehenden Projektstand, nicht die Funktionsfähigkeit des noch nicht implementierten Konzepts."
+    },
+    {
+      "check": "Browser-, Hör- und tatsächliche Modellabnahme",
+      "result": "Nicht ausgeführt: nur Konzept, keine UI-/Audioimplementierung. Zukünftige Fälle und Grenzen sind im Konzept aufgeführt. Keine Modellgewichte heruntergeladen und keine Aufnahmen oder Diktattexte in Nachweise übernommen."
+    }
+  ]
+}

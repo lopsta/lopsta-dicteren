@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-28-segment-text-sync",
+  "summary": "Fehler behoben: Segmenteditor speicherte korrigierte Transkripte ausschließlich im Audio-Slice. Der Root-Reducer synchronisiert Textänderungen nach updateSegment und undoEdit atomar ins segmentbasierte Gesamtdokument. Manueller Dokumenttext bleibt gemäß Regel 1 geschützt, mit explizitem UI-Hinweis auf bewusste Übernahme.",
+  "affectedIds": [
+    "LOP-CMP-0003",
+    "LOP-DOC-0004",
+    "LOP-DOC-0006",
+    "LOP-DOC-0011",
+    "LOP-FN-0053",
+    "LOP-FN-0120",
+    "LOP-MOD-0008",
+    "LOP-MOD-0022",
+    "LOP-TEST-0003"
+  ],
+  "rules": [
+    "LOP-RULE-0001",
+    "LOP-RULE-0002",
+    "LOP-RULE-0003",
+    "LOP-RULE-0004",
+    "LOP-RULE-0006"
+  ],
+  "documentation": [
+    {
+      "path": "src/state/store.js",
+      "decision": "LOP-FN-0120 ausschließlich über docs:id reserviert und aktiviert. Atomarer Root-Reducer verwendet vorhandenen setFromSegments-Commit einschließlich Schutz, Revision und Undo. Nur Editor-Updates und Segment-Undo mit verändertem Gesamttranskript lösen Synchronisierung aus; keine generelle automatische Übernahme bei Laden/Import/Restore."
+    },
+    {
+      "path": "src/features/AudioTab.jsx",
+      "decision": "Bestehender Editor/Optik erhalten; JSDoc, Hilfetext und Speicherhinweis erklären automatische Synchronisierung bzw. manuellen Dokumenttextschutz."
+    },
+    {
+      "path": "tests/protection.test.js",
+      "decision": "Zwei Regressionstests mit unabhängigem Redux-Store: ein atomarer Subscriberzustand, zeitliche Reihenfolge, Nachbar-/Originalschutz, Dokument-Undo/Redo, Segment-Undo, leeres Transkript, Titeländerung, manueller Textschutz und Jobsperre."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "decision": "Betroffene Beschreibung gezielt auf Segmentkorrektur und Gesamttextübernahme aktualisiert. Getrennte manuelle Dokumentfassung und bewusster Übernahmedialog bleiben erhalten."
+    },
+    {
+      "path": "docs/WORKFLOWS.md",
+      "decision": "Betroffene Beschreibung gezielt auf Segmentkorrektur und Gesamttextübernahme aktualisiert. Getrennte manuelle Dokumentfassung und bewusster Übernahmedialog bleiben erhalten."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "decision": "Betroffene Beschreibung gezielt auf Segmentkorrektur und Gesamttextübernahme aktualisiert. Getrennte manuelle Dokumentfassung und bewusster Übernahmedialog bleiben erhalten."
+    },
+    {
+      "path": "public/help/hilfe.html",
+      "decision": "Betroffene Beschreibung gezielt auf Segmentkorrektur und Gesamttextübernahme aktualisiert. Getrennte manuelle Dokumentfassung und bewusster Übernahmedialog bleiben erhalten."
+    },
+    {
+      "path": "docs/registry.json",
+      "decision": "Neue Funktions-ID aktiviert; bestehende IDs und historische Baseline unverändert."
+    },
+    {
+      "path": "docs/generated/code-index.json",
+      "decision": "Per docs:generate erzeugt: 212 Einträge in 25 Modulen."
+    }
+  ],
+  "verification": [
+    {
+      "check": "Quellprüfung",
+      "result": "Index, Editor-saveEditor, updateSegment, setFromSegments/commit, Undo, Workflow und Schutzregeln geprüft. Fehlende Verbindung zum Dokument im bisherigen Editorpfad bestätigt. Keine Speicherformat- oder Modelländerung."
+    },
+    {
+      "check": "npm test",
+      "result": "56/56 Tests bestanden, einschließlich beider neuer Regressionstests."
+    },
+    {
+      "check": "Browserprüfung mit vorhandenen synthetischen Testdaten auf Port 5178",
+      "result": "Bestehenden manuellen Testtext bewusst durch Segmenttranskripte ersetzt. Segment 2 im Editor korrigiert und gespeichert; ohne erneute Übernahme/Transkription zeigt Text-Tab die Korrektur zwischen unveränderten Texten von Segment 1 und 3, Revision erhöht. Screenshot 2026-10-28-segment-text-sync.png. Keine Modelle gestartet, keine echten Aufnahmen verwendet. Ein Vite-Neuladen während der Vorbereitung erforderte Wiederholung der vorbereitenden Übernahme."
+    },
+    {
+      "check": "Prüfgrenzen",
+      "result": "Manueller Textschutz, Undo/Redo, leere Texte und aktive Jobs auf Redux-Ebene geprüft; deren zusätzliche Browserdurchläufe sowie Mikrofon-/Modell-/Hörabnahme in diesem Fehlerfix nicht durchgeführt. Keine Änderung des Audioalgorithmus."
+    },
+    {
+      "check": "npm run check",
+      "result": "Abgeschlossen am 2026-10-28 mit Exitcode 0: Dokumentationsprüfung bestätigt 212 Einträge ohne offene Reviews, alle 56 Tests bestanden, Vite-Produktionsbuild mit 1018 Modulen erfolgreich. Nach Fortschreibung des Ergebnisses erneut docs:ack und docs:check ausgeführt. Keine Modellgewichte heruntergeladen."
+    }
+  ]
+}

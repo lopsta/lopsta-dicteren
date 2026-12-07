@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-28-segment-export-pair",
+  "summary": "Segmentexport speichert WAV und Cactus-JSONL nun über eine gemeinsame Ordnerauswahl oder als ein ZIP mit beiden Dateien. Damit entfällt der zweite automatische Browserdownload, bei dem die JSONL-Datei beim Benutzer ausblieb.",
+  "affectedIds": [
+    "LOP-CMP-0003",
+    "LOP-DOC-0004",
+    "LOP-DOC-0006",
+    "LOP-DOC-0007",
+    "LOP-DOC-0011",
+    "LOP-FN-0122",
+    "LOP-FN-0123",
+    "LOP-FN-0124",
+    "LOP-MOD-0008",
+    "LOP-MOD-0019",
+    "LOP-MOD-0026",
+    "LOP-TEST-0001"
+  ],
+  "rules": ["LOP-RULE-0002", "LOP-RULE-0004", "LOP-RULE-0005", "LOP-RULE-0006"],
+  "documentation": [
+    {"path":"src/features/AudioTab.jsx","decision":"Bestehende Segmentzeile beibehalten; Exportknopf während des gemeinsamen Schreibvorgangs gesperrt, Erfolgshinweis unterscheidet Ordner und ZIP, Abbruch bleibt still."},
+    {"path":"src/lib/segmentExport.js","decision":"Neue ID über docs:id reserviert und aktiviert. Reiner ZIP-Bauer bündelt genau die vorhandene WAV und JSONL ohne Inhaltsänderung; JSDoc beschreibt den Vertrag."},
+    {"path":"src/services/storage.js","decision":"Neue ID über docs:id reserviert und aktiviert. Ordner-API schreibt beide Dateien, ZIP-Rückfall startet einen Download; Schreibstreams und Fehlerpfade dokumentiert."},
+    {"path":"tests/segments.test.js","decision":"Synthetische Tests prüfen den einzelnen ZIP-Download samt WAV/JSONL, beide Ordnerdateien, API-Sperre, Dialogabbruch und Aufräumen nach Schreibfehler."},
+    {"path":"docs/ARCHITECTURE.md","decision":"Ausgabezuständigkeiten auf Ordner und ZIP präzisiert; Original- und Persistenzschutz erhalten."},
+    {"path":"docs/WORKFLOWS.md","decision":"Ausgabeablauf, Browser-Fallback, Abbruch und Fehlerbehandlung aktualisiert."},
+    {"path":"docs/UI_CONTRACT.md","decision":"Exportknopf und Nutzerhinweis für beide Ausgabewege aktualisiert."},
+    {"path":"docs/TESTING.md","decision":"Automatische und manuelle Prüffälle für beide Wege ergänzt."},
+    {"path":"docs/registry.json","decision":"LOP-FN-0123 und LOP-FN-0124 nach Implementierung aktiviert; bestehende IDs erhalten."},
+    {"path":"docs/generated/code-index.json","decision":"Ausschließlich mit docs:generate aktualisiert: 217 Einträge in 26 Modulen."}
+  ],
+  "verification": [
+    {"check":"Quellprüfung","result":"Bisheriger Export rief downloadBlob zweimal unmittelbar nacheinander auf. Die gemeldete fehlende JSONL-Datei passt zu einer Browser-Sperre des zweiten automatischen Downloads; diese Ursache wurde im Browser nicht direkt reproduziert."},
+    {"check":"npm test","result":"63 von 63 Tests bestanden, darunter vier neue Pair-Ausgabetests mit synthetischen Inhalten."},
+    {"check":"ZIP-Kompatibilität","result":"Synthetisches ZIP mit node erzeugt und mit tar -tf gelesen: genau eine gleichnamige WAV und JSONL sichtbar; Testdatei wieder entfernt."},
+    {"check":"Manuelle Browser-/Audioabnahme","result":"Noch nicht ausgeführt: echte Ordnerauswahl, ZIP-Download, Tastatur/Fokus, WAV-Wiedergabe und Browser-Downloadrichtlinien. Kein echtes Diktat oder Modell verwendet."}
+  ]
+}

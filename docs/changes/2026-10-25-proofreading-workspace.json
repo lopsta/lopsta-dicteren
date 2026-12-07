@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-25-proofreading-workspace",
+  "summary": "Beauftragter Ausbau des Rechtschreibtabs: editierbarer Entwurf, separate wiederholbare manuelle Prüfungen, Wortnavigation und Alternativen ohne Checkboxen, direkte markierte Interpunktionsänderungen im Entwurf, explizite Übernahme und Wiederherstellung. Prüfung mit tatsächlichem Wörterbuch; kein automatischer Modellgewicht-Download.",
+  "affectedIds": [
+    "LOP-CMP-0005",
+    "LOP-CMP-0006",
+    "LOP-CMP-0010",
+    "LOP-DATA-0002",
+    "LOP-DATA-0009",
+    "LOP-DATA-0011",
+    "LOP-DOC-0004",
+    "LOP-DOC-0005",
+    "LOP-DOC-0006",
+    "LOP-DOC-0007",
+    "LOP-DOC-0008",
+    "LOP-DOC-0009",
+    "LOP-DOC-0011",
+    "LOP-FN-0059",
+    "LOP-FN-0060",
+    "LOP-FN-0061",
+    "LOP-FN-0075",
+    "LOP-FN-0077",
+    "LOP-FN-0103",
+    "LOP-FN-0107",
+    "LOP-FN-0108",
+    "LOP-FN-0109",
+    "LOP-MOD-0010",
+    "LOP-MOD-0014",
+    "LOP-MOD-0017",
+    "LOP-MOD-0021",
+    "LOP-TEST-0001",
+    "LOP-TEST-0005"
+  ],
+  "rules": [
+    "LOP-RULE-0001",
+    "LOP-RULE-0003",
+    "LOP-RULE-0004",
+    "LOP-RULE-0005",
+    "LOP-RULE-0006"
+  ],
+  "documentation": [
+    {
+      "path": "src/features/ProofreadingTab.jsx",
+      "decision": "Bestehende Komponenten-/Funktions-IDs erhalten, neue IDs 0107–0109 regulär reserviert und aktiviert. JSDoc beschreibt Entwurf, lokale Version, asynchrone Lebensdauer und revisionsvalidierten Commit."
+    },
+    {
+      "path": "src/lib/whistleProofreading.js",
+      "decision": "Wortfundstellen ohne Alternative und mehrere Alternativen; Interpunktionsersetzung/-löschung sowie sichere Tokenzuordnung für installierte Transformers.js-Version dokumentiert."
+    },
+    {
+      "path": "src/services/whistleProofreader.js",
+      "decision": "Nur explizit ausgewählte Engine; Standard Rechtschreibung. Keine implizite Modellprüfung."
+    },
+    {
+      "path": "src/contracts.js",
+      "decision": "Optionale Alternativen und unbekannte Wörter als unverändernde Fundstellen dokumentiert; Speicherkontrakte unverändert."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "docs/DATA_AND_STORAGE.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "docs/WORKFLOWS.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "docs/UI_CONTRACT.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben; frühere Checkbox-/Tabwechselbefunde entfernt, neue Entwurfsgrenzen und manuelle Abnahme dokumentiert."
+    },
+    {
+      "path": "package.json",
+      "decision": "Nicht durch diesen Auftrag geändert. Bereits offene LOP-TEST-0005-Abweichung im Prüffingerabdruck mitgeprüft: deklarierte Abhängigkeiten, Lockfile und npm ls konsistent; Build geprüft. Historische Baseline unverändert."
+    }
+  ],
+  "verification": [
+    {
+      "check": "npm test",
+      "result": "35 Tests erfolgreich, einschließlich unbekanntem Wort ohne Alternative, mehreren Alternativen, wiederholten Wörtern, Satzzeichen ersetzen/entfernen, Wiederholbarkeit, UTF-16-Positionen und Transformers.js-Worttokens ohne Offsets; synthetische Inhalte."
+    },
+    {
+      "check": "npm run build",
+      "result": "Erfolgreicher Produktionsbuild. Im eingeschränkten Prozess Windows EPERM; mit erweitertem Dateizugriff erfolgreich, keine Quelländerung zum Umgehen nötig."
+    },
+    {
+      "check": "npm ls --depth=0",
+      "result": "Alle deklarierten direkten Abhängigkeiten vorhanden; Transformers.js 3.8.1 lokal geprüft: TokenClassificationPipeline liefert word/index ohne start/end."
+    },
+    {
+      "check": "Browser http://127.0.0.1:5174 mit echtem deutschem Wörterbuch",
+      "result": "Erfolgreich: drei Wortfundstellen einschließlich Wort ohne Alternative; Alternativklick ersetzt nur Wort im Entwurf, spätere Cursorposition verschoben; Haupttext bleibt unverändert; Tabwechsel erhält Entwurf; Reset stellt Basis her; freie Eingabe; bewusste Übernahme aktualisiert Text; Undo stellt Original her; wiederholte Rechtschreibprüfung; Enter auf Wortbutton fokussiert und selektiert exaktes Wort, Tippen ersetzt es. Desktopansicht und Rotmarkierungen visuell geprüft, Screenshot mit synthetischem Text beigefügt."
+    },
+    {
+      "check": "Nicht ausgeführte manuelle Prüfungen",
+      "result": "Kein tatsächlicher KI-Modelllauf/Download: Sprachqualität, beide Reihenfolgen mit realem Modell, grüne Markierungen im Browser und Änderungen während realem Modelllauf bleiben offen. Adapterfälle automatisiert getestet; weitere Fenstergrößen, lange Scrolltexte und Audioabläufe nicht manuell geprüft. Keine Behauptung vollständiger Produktionsabnahme."
+    },
+    {
+      "check": "npm run docs:generate / docs:impact / docs:check",
+      "result": "Index generiert, 28 offene IDs inhaltlich geprüft und mit docs:ack bestätigt. Abschließendes npm run check erfolgreich: 191 Dokumentationseinträge geprüft, 35/35 Tests bestanden, Produktionsbuild erfolgreich. Nach Ergänzung dieses Ergebnisses erneut ack und docs:check."
+    }
+  ]
+}

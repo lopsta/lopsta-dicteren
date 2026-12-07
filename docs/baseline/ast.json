@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "src/main.jsx": "0d4bcd511dcb652ab265e4e81c57b21ebf8ad422c2bca6b212dc92296ef38254",
+    "src/app/App.jsx": "a95cd0faf2548cbaa0050f29683de364669a7da556d707c7a53f73ad32291b13",
+    "src/app/AudioContext.jsx": "88db215a0b11040e8975880a542ba57fe6a20827b4b294d720acc28d248277a9",
+    "src/app/theme.js": "de6587de1b48d193cdf692620f9285047a3858a12e7af4197ab13feb73f16368",
+    "src/features/AudioTab.jsx": "942c56a97dbdfa0f9bb83a6a6f41b8632c4b4b0c39bf0aa051fe664a2e60bf46",
+    "src/features/ConsoleTab.jsx": "70de2ab123ffc84934c335ad32846552dd3b236a14dc46519bf18a3206755f4e",
+    "src/features/ProofreadingTab.jsx": "6913bc3dbd96dbcc01aaf42bd1120bf82131eae8187083b61ba34cc5dd2aab9e",
+    "src/features/RecordingPanel.jsx": "19abf0b93e8ccf3707868cf448ff3d101261510e03ab4927d819bf6fa3a801ab",
+    "src/features/TextTab.jsx": "05e9562dedbff5149f214e440fa9403b866f993d5a2bb03a711b43f937747bda",
+    "src/features/Waveform.jsx": "22f2652e3898140d33f7bc84bf04d899f883ad8177fc26d023541564fc236913",
+    "src/features/Workspace.jsx": "dd91cbf2430960c24bb0fe34e516af98d60153eb8aaee2c02f6d5b9632844947",
+    "src/lib/proofreading.js": "a4af2d6931015c6aa5a9857899c6d8417cf36a25ef96bb0994d9be3b7e472e82",
+    "src/lib/segments.js": "95891dca962dbbba8ebfe6db358034bfb6527f5a4f999cff44b113033a58ce82",
+    "src/lib/whistleProofreading.js": "903f5fab5e9e2c4dab01355099dc0324a56bc859a847f322df949f6f976ce97f",
+    "src/services/storage.js": "fb799dcb93a9d1de87ff9118d59f9f0fa9abf4e0c723f2a7385d957fe05d10ad",
+    "src/services/transcriber.js": "a55fdace8fdbbcbdccb96a9e4c42c880b20881db87ea5152a00e52c95f806ec6",
+    "src/services/whistleProofreader.js": "af33e8a23371f4171d3e59b2cec5cf2d1f730cc9bf2e250e8a7f7b871732fd53",
+    "src/state/store.js": "f9c9c6e1f0dd9be3d5ffb317677b001526be000d2ff528a016f4b8f422516198",
+    "scripts/prepare-dictionary.mjs": "a529dae2dfee455d40cce9d65ae031c2d41f37d838e6317f8324cd0fbf328146",
+    "vite.config.js": "9478b14d3507bd8d20a91e7ee68bf144f96bf14903b667d0af5f4372fd20c25a"
+  }
+}

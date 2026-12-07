@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Vorlage; kopieren, alle Platzhalter durch tatsächlich geprüfte Angaben ersetzen. Diese Datei ist kein Änderungsnachweis.",
+  "changeId": "DATE-short-name",
+  "summary": "Konkretes Vorher/Nachher-Verhalten und Auftrag",
+  "affectedIds": [],
+  "rules": [],
+  "documentation": [{"path": "docs/ARCHITECTURE.md", "decision": "Betroffene Abschnitte aktualisiert oder nachvollziehbar keine Änderung erforderlich"}],
+  "verification": [{"check": "Tatsächlich ausgeführter Befehl oder manueller Fall", "result": "Konkretes Ergebnis samt Einschränkungen"}]
+}

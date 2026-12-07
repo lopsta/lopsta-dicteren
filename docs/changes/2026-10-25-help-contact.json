@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-25-help-contact",
+  "summary": "Beauftragte Hilfe-/Kontaktlinks in eigener Zeile vor Beispieltext; ausführliche inklusive Hilfe mit Quickstart, lokaler Datenverarbeitung und Impressum; Kontakt mit Originalbild und bewusstem E-Mail-Aufruf.",
+  "affectedIds": [
+    "LOP-CMP-0008",
+    "LOP-MOD-0012",
+    "LOP-DOC-0004",
+    "LOP-DOC-0007",
+    "LOP-DOC-0009",
+    "LOP-DOC-0011"
+  ],
+  "rules": [
+    "LOP-RULE-0001",
+    "LOP-RULE-0002",
+    "LOP-RULE-0004",
+    "LOP-RULE-0005",
+    "LOP-RULE-0006"
+  ],
+  "documentation": [
+    {
+      "path": "src/features/TextTab.jsx",
+      "decision": "Modul und Komponente gemeinsam dokumentiert; IDs erhalten. Nur Linkzeile ergänzt, keine Änderung an Textaktionen oder Speicherschlüsseln."
+    },
+    {
+      "path": "public/help/hilfe.html",
+      "decision": "Funktionen anhand tatsächlicher Aufnahme-, Audio-, Text-, Prüftab-, Konsolen- und Servicequellen geprüft. Keine pauschale Netzwerkfreiheit: Audio-/Textinhalte lokal; Modelldownload und Browserfunktionen getrennt erläutert. Impressumsdaten aus https://lopsta.de/lopsta-kantoor/doku/impressum, Vorlagenstand 6. April 2026, abgerufen am 25. Oktober 2026; keine unabhängige rechtliche Vollständigkeitsprüfung."
+    },
+    {
+      "path": "public/help/kontakt.html",
+      "decision": "Kontaktdaten und Originalbild aus https://lopsta.de/lopsta-kantoor/doku/kontakt, abgerufen am 25. Oktober 2026. Bildquelle https://lopsta.de/lopsta-kantoor/doku/assets/kontakt__001-C_vKXvI7.png lokal als kontakt.png gespeichert. Bewusster mailto-Aufruf anstelle des PHP-Formularversands der Vorlage; keine automatische Übertragung oder Sitzungsdatenzugriffe."
+    },
+    {
+      "path": "public/help/style.css",
+      "decision": "Lokales gemeinsames Stylesheet; responsive Informationsseiten, sichtbare Fokusrahmen und Druckansicht."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "decision": "Statische Informationsseiten, Ressourcen und Lebensdauerabgrenzung ergänzt."
+    },
+    {
+      "path": "docs/UI_CONTRACT.md",
+      "decision": "Beauftragte Linkzeile als gezielte Ausnahme zum bisherigen Layout sowie eigenständige Informationsseiten dokumentiert."
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "decision": "ADR-007 begründet separate skriptfreie Seiten ohne Router oder Versandbackend."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "decision": "Konkrete Browserabnahme für Links, Sitzungserhalt, Tastatur, kleine Fenster, Kontaktbild und Buildlieferung ergänzt."
+    }
+  ],
+  "verification": [
+    {
+      "check": "npm test",
+      "result": "35/35 Tests erfolgreich; synthetische Inhalte, keine Modellgewichte heruntergeladen."
+    },
+    {
+      "check": "Lokale Link- und Ankerprüfung mit Node",
+      "result": "Alle lokalen href/src-Ziele und Fragment-IDs in beiden Seiten vorhanden; keine script-, iframe- oder form-Elemente. Relative Seitenressourcen und BASE_URL der Studio-Links inhaltlich geprüft."
+    },
+    {
+      "check": "npm run docs:generate / docs:impact",
+      "result": "191 Einträge generiert; sechs betroffene IDs inhaltlich geprüft. Baseline unverändert, keine neuen Funktionen/IDs erforderlich."
+    },
+    {
+      "check": "Manuelle Browserabnahme",
+      "result": "Nicht abgeschlossen: In-App-Browser erreicht Loopback nicht (ERR_CONNECTION_TIMED_OUT). Lokaler Firefox anschließend durch Computer Use gestoppt: URL policy enforcement is not yet supported for the current Windows browser. Keine weitere UI-Automation. Darstellung, Tastatur/Fokus, schmale Fenster und Sitzungserhalt bleiben manuell offen; Audio-/Modellabläufe nicht erneut ausgeführt."
+    },
+    {
+      "check": "npm run build",
+      "result": "Abschließendes npm run check mit erweitertem Dateizugriff erfolgreich: 191 Dokumentationseinträge, 35/35 Tests, Produktionsbuild mit 1016 Modulen. Vorheriger eingeschränkter Build scheiterte an Windows EPERM. Alle vier public/help-Ressourcen im dist/help-Ausgabeverzeichnis per SHA-256 mit den Quellen verglichen."
+    }
+  ]
+}

@@ -1,0 +1,1270 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "LOP-ACT-0001",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.setText"
+    },
+    {
+      "id": "LOP-ACT-0002",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.applyCorrections"
+    },
+    {
+      "id": "LOP-ACT-0003",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.setFromSegments"
+    },
+    {
+      "id": "LOP-ACT-0004",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.forceFromSegments"
+    },
+    {
+      "id": "LOP-ACT-0005",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.loadExample"
+    },
+    {
+      "id": "LOP-ACT-0006",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.undo"
+    },
+    {
+      "id": "LOP-ACT-0007",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.redo"
+    },
+    {
+      "id": "LOP-ACT-0008",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.markSaved"
+    },
+    {
+      "id": "LOP-ACT-0009",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.hydrate"
+    },
+    {
+      "id": "LOP-ACT-0010",
+      "status": "active",
+      "label": "src/state/store.js#documentSlice.reset"
+    },
+    {
+      "id": "LOP-ACT-0011",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.load"
+    },
+    {
+      "id": "LOP-ACT-0012",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.restore"
+    },
+    {
+      "id": "LOP-ACT-0013",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.select"
+    },
+    {
+      "id": "LOP-ACT-0014",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.updateSegment"
+    },
+    {
+      "id": "LOP-ACT-0015",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.split"
+    },
+    {
+      "id": "LOP-ACT-0016",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.merge"
+    },
+    {
+      "id": "LOP-ACT-0017",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.remove"
+    },
+    {
+      "id": "LOP-ACT-0018",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.add"
+    },
+    {
+      "id": "LOP-ACT-0019",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.undoEdit"
+    },
+    {
+      "id": "LOP-ACT-0020",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.setSegmentTranscript"
+    },
+    {
+      "id": "LOP-ACT-0021",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.setTranscription"
+    },
+    {
+      "id": "LOP-ACT-0022",
+      "status": "active",
+      "label": "src/state/store.js#audioSlice.reset"
+    },
+    {
+      "id": "LOP-ACT-0023",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.results"
+    },
+    {
+      "id": "LOP-ACT-0024",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.toggle"
+    },
+    {
+      "id": "LOP-ACT-0025",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.selectAll"
+    },
+    {
+      "id": "LOP-ACT-0026",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.selectNone"
+    },
+    {
+      "id": "LOP-ACT-0027",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.setFilter"
+    },
+    {
+      "id": "LOP-ACT-0028",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.setNotice"
+    },
+    {
+      "id": "LOP-ACT-0029",
+      "status": "active",
+      "label": "src/state/store.js#proofSlice.reset"
+    },
+    {
+      "id": "LOP-ACT-0030",
+      "status": "active",
+      "label": "src/state/store.js#logSlice.push"
+    },
+    {
+      "id": "LOP-ACT-0031",
+      "status": "active",
+      "label": "src/state/store.js#logSlice.clear"
+    },
+    {
+      "id": "LOP-ACT-0032",
+      "status": "active",
+      "label": "src/state/store.js#sessionSlice.setStatus"
+    },
+    {
+      "id": "LOP-ACT-0033",
+      "status": "active",
+      "label": "src/state/store.js#sessionSlice.setElapsed"
+    },
+    {
+      "id": "LOP-ACT-0034",
+      "status": "active",
+      "label": "src/state/store.js#sessionSlice.setLevel"
+    },
+    {
+      "id": "LOP-ACT-0035",
+      "status": "active",
+      "label": "src/state/store.js#sessionSlice.setError"
+    },
+    {
+      "id": "LOP-ACT-0036",
+      "status": "active",
+      "label": "src/state/store.js#sessionSlice.setDevice"
+    },
+    {
+      "id": "LOP-ACT-0037",
+      "status": "active",
+      "label": "src/state/store.js#sessionSlice.reset"
+    },
+    {
+      "id": "LOP-CMP-0001",
+      "status": "active",
+      "label": "src/app/App.jsx#App"
+    },
+    {
+      "id": "LOP-CMP-0002",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider"
+    },
+    {
+      "id": "LOP-CMP-0003",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab"
+    },
+    {
+      "id": "LOP-CMP-0004",
+      "status": "active",
+      "label": "src/features/ConsoleTab.jsx#ConsoleTab"
+    },
+    {
+      "id": "LOP-CMP-0005",
+      "status": "active",
+      "label": "src/features/ProofreadingTab.jsx#Highlight"
+    },
+    {
+      "id": "LOP-CMP-0006",
+      "status": "active",
+      "label": "src/features/ProofreadingTab.jsx#ProofreadingTab"
+    },
+    {
+      "id": "LOP-CMP-0007",
+      "status": "active",
+      "label": "src/features/RecordingPanel.jsx#RecordingPanel"
+    },
+    {
+      "id": "LOP-CMP-0008",
+      "status": "active",
+      "label": "src/features/TextTab.jsx#TextTab"
+    },
+    {
+      "id": "LOP-CMP-0009",
+      "status": "active",
+      "label": "src/features/Waveform.jsx#Waveform"
+    },
+    {
+      "id": "LOP-CMP-0010",
+      "status": "active",
+      "label": "src/features/Workspace.jsx#Workspace"
+    },
+    {
+      "id": "LOP-DATA-0001",
+      "status": "active",
+      "label": "src/contracts.js#Segment"
+    },
+    {
+      "id": "LOP-DATA-0002",
+      "status": "active",
+      "label": "src/contracts.js#Correction"
+    },
+    {
+      "id": "LOP-DATA-0003",
+      "status": "active",
+      "label": "src/contracts.js#DocumentState"
+    },
+    {
+      "id": "LOP-DATA-0004",
+      "status": "active",
+      "label": "src/contracts.js#AudioState"
+    },
+    {
+      "id": "LOP-DATA-0005",
+      "status": "active",
+      "label": "src/contracts.js#ProofState"
+    },
+    {
+      "id": "LOP-DATA-0006",
+      "status": "active",
+      "label": "src/contracts.js#SessionState"
+    },
+    {
+      "id": "LOP-DATA-0007",
+      "status": "active",
+      "label": "src/contracts.js#RootState"
+    },
+    {
+      "id": "LOP-DATA-0008",
+      "status": "active",
+      "label": "src/contracts.js#StoredSession"
+    },
+    {
+      "id": "LOP-DATA-0009",
+      "status": "active",
+      "label": "src/contracts.js#Dictionary"
+    },
+    {
+      "id": "LOP-DATA-0010",
+      "status": "active",
+      "label": "src/contracts.js#PunctuationChunk"
+    },
+    {
+      "id": "LOP-DATA-0011",
+      "status": "active",
+      "label": "src/contracts.js#InspectionReport"
+    },
+    {
+      "id": "LOP-DATA-0012",
+      "status": "active",
+      "label": "src/contracts.js#AudioController"
+    },
+    {
+      "id": "LOP-DOC-0001",
+      "status": "active",
+      "label": "AGENTS.md"
+    },
+    {
+      "id": "LOP-DOC-0002",
+      "status": "active",
+      "label": "docs/DOCUMENTATION_STANDARD.md"
+    },
+    {
+      "id": "LOP-DOC-0003",
+      "status": "active",
+      "label": "docs/PROTECTION_RULES.md"
+    },
+    {
+      "id": "LOP-DOC-0004",
+      "status": "active",
+      "label": "docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "LOP-DOC-0005",
+      "status": "active",
+      "label": "docs/DATA_AND_STORAGE.md"
+    },
+    {
+      "id": "LOP-DOC-0006",
+      "status": "active",
+      "label": "docs/WORKFLOWS.md"
+    },
+    {
+      "id": "LOP-DOC-0007",
+      "status": "active",
+      "label": "docs/UI_CONTRACT.md"
+    },
+    {
+      "id": "LOP-DOC-0008",
+      "status": "active",
+      "label": "docs/KNOWN_LIMITATIONS.md"
+    },
+    {
+      "id": "LOP-DOC-0009",
+      "status": "active",
+      "label": "docs/DECISIONS.md"
+    },
+    {
+      "id": "LOP-DOC-0010",
+      "status": "active",
+      "label": "docs/MAINTENANCE.md"
+    },
+    {
+      "id": "LOP-DOC-0011",
+      "status": "active",
+      "label": "docs/TESTING.md"
+    },
+    {
+      "id": "LOP-DOC-0012",
+      "status": "active",
+      "label": "docs/ARCHITEKTUR.md"
+    },
+    {
+      "id": "LOP-DOC-0013",
+      "status": "active",
+      "label": "docs/ABNAHME.md"
+    },
+    {
+      "id": "LOP-DOC-0014",
+      "status": "active",
+      "label": "docs/VERGLEICH_V002.md"
+    },
+    {
+      "id": "LOP-DOC-0015",
+      "status": "active",
+      "label": "docs/WHISTLE_INTEGRATION.md"
+    },
+    {
+      "id": "LOP-DOC-0016",
+      "status": "active",
+      "label": "README.md"
+    },
+    {
+      "id": "LOP-DOC-0017",
+      "status": "active",
+      "label": "docs/IMPLEMENTATION_REPORT.md"
+    },
+    {
+      "id": "LOP-FLOW-0001",
+      "status": "active",
+      "label": "Aufnehmen und importieren"
+    },
+    {
+      "id": "LOP-FLOW-0002",
+      "status": "active",
+      "label": "Transkribieren"
+    },
+    {
+      "id": "LOP-FLOW-0003",
+      "status": "active",
+      "label": "Text bearbeiten und exportieren"
+    },
+    {
+      "id": "LOP-FLOW-0004",
+      "status": "active",
+      "label": "Prüfen und übernehmen"
+    },
+    {
+      "id": "LOP-FLOW-0005",
+      "status": "active",
+      "label": "Segmente bearbeiten"
+    },
+    {
+      "id": "LOP-FLOW-0006",
+      "status": "active",
+      "label": "Speichern, restaurieren, zurücksetzen"
+    },
+    {
+      "id": "LOP-FN-0001",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#hash"
+    },
+    {
+      "id": "LOP-FN-0002",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#cleanAst"
+    },
+    {
+      "id": "LOP-FN-0003",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#parseSource"
+    },
+    {
+      "id": "LOP-FN-0004",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#walk"
+    },
+    {
+      "id": "LOP-FN-0005",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#sourceFiles"
+    },
+    {
+      "id": "LOP-FN-0006",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#sourceFiles.scan"
+    },
+    {
+      "id": "LOP-FN-0007",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#symbols"
+    },
+    {
+      "id": "LOP-FN-0008",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#tags"
+    },
+    {
+      "id": "LOP-FN-0009",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#docBlocks"
+    },
+    {
+      "id": "LOP-FN-0010",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#parameterName"
+    },
+    {
+      "id": "LOP-FN-0011",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#describeFile"
+    },
+    {
+      "id": "LOP-FN-0012",
+      "status": "active",
+      "label": "scripts/doc-model.mjs#buildIndex"
+    },
+    {
+      "id": "LOP-FN-0013",
+      "status": "active",
+      "label": "scripts/docs.mjs#json"
+    },
+    {
+      "id": "LOP-FN-0014",
+      "status": "active",
+      "label": "scripts/docs.mjs#save"
+    },
+    {
+      "id": "LOP-FN-0015",
+      "status": "active",
+      "label": "scripts/docs.mjs#markdownFiles"
+    },
+    {
+      "id": "LOP-FN-0016",
+      "status": "active",
+      "label": "scripts/docs.mjs#validate"
+    },
+    {
+      "id": "LOP-FN-0017",
+      "status": "active",
+      "label": "scripts/docs.mjs#validate.add"
+    },
+    {
+      "id": "LOP-FN-0018",
+      "status": "active",
+      "label": "scripts/docs.mjs#reviewSnapshot"
+    },
+    {
+      "id": "LOP-FN-0019",
+      "status": "active",
+      "label": "scripts/docs.mjs#impact"
+    },
+    {
+      "id": "LOP-FN-0020",
+      "status": "active",
+      "label": "scripts/docs.mjs#allocate"
+    },
+    {
+      "id": "LOP-FN-0021",
+      "status": "active",
+      "label": "scripts/docs.mjs#acknowledge"
+    },
+    {
+      "id": "LOP-FN-0022",
+      "status": "active",
+      "label": "scripts/docs.mjs#baselineCheck"
+    },
+    {
+      "id": "LOP-FN-0023",
+      "status": "active",
+      "label": "src/app/App.jsx#App.newSession"
+    },
+    {
+      "id": "LOP-FN-0024",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#supportedMime"
+    },
+    {
+      "id": "LOP-FN-0025",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#useAudio"
+    },
+    {
+      "id": "LOP-FN-0026",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.log"
+    },
+    {
+      "id": "LOP-FN-0027",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.cleanupMeter"
+    },
+    {
+      "id": "LOP-FN-0028",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.endStream"
+    },
+    {
+      "id": "LOP-FN-0029",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.loadBlob"
+    },
+    {
+      "id": "LOP-FN-0030",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.restoreAudio"
+    },
+    {
+      "id": "LOP-FN-0031",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.update"
+    },
+    {
+      "id": "LOP-FN-0032",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.ended"
+    },
+    {
+      "id": "LOP-FN-0033",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.scanMics"
+    },
+    {
+      "id": "LOP-FN-0034",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.startMeter"
+    },
+    {
+      "id": "LOP-FN-0035",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.startMeter.update"
+    },
+    {
+      "id": "LOP-FN-0036",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.stopTimer"
+    },
+    {
+      "id": "LOP-FN-0037",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.startRecording"
+    },
+    {
+      "id": "LOP-FN-0038",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.startRecording.r.ondataavailable"
+    },
+    {
+      "id": "LOP-FN-0039",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.startRecording.r.onerror"
+    },
+    {
+      "id": "LOP-FN-0040",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.startRecording.r.onstop"
+    },
+    {
+      "id": "LOP-FN-0041",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.pauseRecording"
+    },
+    {
+      "id": "LOP-FN-0042",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.resumeRecording"
+    },
+    {
+      "id": "LOP-FN-0043",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.stopRecording"
+    },
+    {
+      "id": "LOP-FN-0044",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.importAudio"
+    },
+    {
+      "id": "LOP-FN-0045",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.play"
+    },
+    {
+      "id": "LOP-FN-0046",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.pause"
+    },
+    {
+      "id": "LOP-FN-0047",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.seek"
+    },
+    {
+      "id": "LOP-FN-0048",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.transcribe"
+    },
+    {
+      "id": "LOP-FN-0049",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.downloadAudio"
+    },
+    {
+      "id": "LOP-FN-0050",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx#AudioProvider.resetAudio"
+    },
+    {
+      "id": "LOP-FN-0051",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#num"
+    },
+    {
+      "id": "LOP-FN-0052",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.openEditor"
+    },
+    {
+      "id": "LOP-FN-0053",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.saveEditor"
+    },
+    {
+      "id": "LOP-FN-0054",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.split"
+    },
+    {
+      "id": "LOP-FN-0055",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.merge"
+    },
+    {
+      "id": "LOP-FN-0056",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.remove"
+    },
+    {
+      "id": "LOP-FN-0057",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.syncText"
+    },
+    {
+      "id": "LOP-FN-0058",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx#AudioTab.forceSync"
+    },
+    {
+      "id": "LOP-FN-0059",
+      "status": "active",
+      "label": "src/features/ProofreadingTab.jsx#ProofreadingTab.run"
+    },
+    {
+      "id": "LOP-FN-0060",
+      "status": "active",
+      "label": "src/features/ProofreadingTab.jsx#ProofreadingTab.apply"
+    },
+    {
+      "id": "LOP-FN-0061",
+      "status": "active",
+      "label": "src/features/ProofreadingTab.jsx#ProofreadingTab.onToggle"
+    },
+    {
+      "id": "LOP-FN-0062",
+      "status": "active",
+      "label": "src/features/TextTab.jsx#TextTab.copy"
+    },
+    {
+      "id": "LOP-FN-0063",
+      "status": "active",
+      "label": "src/features/TextTab.jsx#TextTab.exportText"
+    },
+    {
+      "id": "LOP-FN-0064",
+      "status": "active",
+      "label": "src/features/Waveform.jsx#Waveform.draw"
+    },
+    {
+      "id": "LOP-FN-0065",
+      "status": "active",
+      "label": "src/lib/proofreading.js#matchCase"
+    },
+    {
+      "id": "LOP-FN-0066",
+      "status": "active",
+      "label": "src/lib/proofreading.js#checkText"
+    },
+    {
+      "id": "LOP-FN-0067",
+      "status": "active",
+      "label": "src/lib/proofreading.js#applyCorrections"
+    },
+    {
+      "id": "LOP-FN-0068",
+      "status": "active",
+      "label": "src/lib/segments.js#seconds"
+    },
+    {
+      "id": "LOP-FN-0069",
+      "status": "active",
+      "label": "src/lib/segments.js#makeSegment"
+    },
+    {
+      "id": "LOP-FN-0070",
+      "status": "active",
+      "label": "src/lib/segments.js#validateBounds"
+    },
+    {
+      "id": "LOP-FN-0071",
+      "status": "active",
+      "label": "src/lib/segments.js#splitSegment"
+    },
+    {
+      "id": "LOP-FN-0072",
+      "status": "active",
+      "label": "src/lib/segments.js#mergeSegments"
+    },
+    {
+      "id": "LOP-FN-0073",
+      "status": "active",
+      "label": "src/lib/segments.js#joinedTranscript"
+    },
+    {
+      "id": "LOP-FN-0074",
+      "status": "active",
+      "label": "src/lib/segments.js#formatTime"
+    },
+    {
+      "id": "LOP-FN-0075",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#spellingSuggestions"
+    },
+    {
+      "id": "LOP-FN-0076",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#punctuationChunks"
+    },
+    {
+      "id": "LOP-FN-0077",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#punctuationSuggestionsFromPredictions"
+    },
+    {
+      "id": "LOP-FN-0078",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#formattingSuggestions"
+    },
+    {
+      "id": "LOP-FN-0079",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#correctionsConflict"
+    },
+    {
+      "id": "LOP-FN-0080",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#consolidateSuggestions"
+    },
+    {
+      "id": "LOP-FN-0081",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js#rebasePendingCorrections"
+    },
+    {
+      "id": "LOP-FN-0082",
+      "status": "active",
+      "label": "src/services/storage.js#openDB"
+    },
+    {
+      "id": "LOP-FN-0083",
+      "status": "active",
+      "label": "src/services/storage.js#openDB.req.onupgradeneeded"
+    },
+    {
+      "id": "LOP-FN-0084",
+      "status": "active",
+      "label": "src/services/storage.js#openDB.req.onsuccess"
+    },
+    {
+      "id": "LOP-FN-0085",
+      "status": "active",
+      "label": "src/services/storage.js#openDB.req.onerror"
+    },
+    {
+      "id": "LOP-FN-0086",
+      "status": "active",
+      "label": "src/services/storage.js#saveBlob"
+    },
+    {
+      "id": "LOP-FN-0087",
+      "status": "active",
+      "label": "src/services/storage.js#saveBlob.t.onerror"
+    },
+    {
+      "id": "LOP-FN-0088",
+      "status": "active",
+      "label": "src/services/storage.js#getBlob"
+    },
+    {
+      "id": "LOP-FN-0089",
+      "status": "active",
+      "label": "src/services/storage.js#getBlob.r.onsuccess"
+    },
+    {
+      "id": "LOP-FN-0090",
+      "status": "active",
+      "label": "src/services/storage.js#getBlob.r.onerror"
+    },
+    {
+      "id": "LOP-FN-0091",
+      "status": "active",
+      "label": "src/services/storage.js#deleteBlob"
+    },
+    {
+      "id": "LOP-FN-0092",
+      "status": "active",
+      "label": "src/services/storage.js#deleteBlob.t.onerror"
+    },
+    {
+      "id": "LOP-FN-0093",
+      "status": "active",
+      "label": "src/services/storage.js#persistSession"
+    },
+    {
+      "id": "LOP-FN-0094",
+      "status": "active",
+      "label": "src/services/storage.js#restoreSession"
+    },
+    {
+      "id": "LOP-FN-0095",
+      "status": "active",
+      "label": "src/services/storage.js#clearSession"
+    },
+    {
+      "id": "LOP-FN-0096",
+      "status": "active",
+      "label": "src/services/storage.js#downloadBlob"
+    },
+    {
+      "id": "LOP-FN-0097",
+      "status": "active",
+      "label": "src/services/transcriber.js#resetModelCache"
+    },
+    {
+      "id": "LOP-FN-0098",
+      "status": "active",
+      "label": "src/services/transcriber.js#getModel"
+    },
+    {
+      "id": "LOP-FN-0099",
+      "status": "active",
+      "label": "src/services/transcriber.js#resampleRange"
+    },
+    {
+      "id": "LOP-FN-0100",
+      "status": "active",
+      "label": "src/services/transcriber.js#transcribeRange"
+    },
+    {
+      "id": "LOP-FN-0101",
+      "status": "active",
+      "label": "src/services/whistleProofreader.js#loadDictionary"
+    },
+    {
+      "id": "LOP-FN-0102",
+      "status": "active",
+      "label": "src/services/whistleProofreader.js#loadPunctuationModel"
+    },
+    {
+      "id": "LOP-FN-0103",
+      "status": "active",
+      "label": "src/services/whistleProofreader.js#inspectText"
+    },
+    {
+      "id": "LOP-FN-0104",
+      "status": "active",
+      "label": "src/state/store.js#commit"
+    },
+    {
+      "id": "LOP-FN-0105",
+      "status": "active",
+      "label": "src/state/store.js#snapshot"
+    },
+    {
+      "id": "LOP-FN-0106",
+      "status": "active",
+      "label": "src/state/store.js#selectJoinedTranscript"
+    },
+    {
+      "id": "LOP-MOD-0001",
+      "status": "active",
+      "label": "src/contracts.js"
+    },
+    {
+      "id": "LOP-MOD-0002",
+      "status": "active",
+      "label": "scripts/doc-model.mjs"
+    },
+    {
+      "id": "LOP-MOD-0003",
+      "status": "active",
+      "label": "scripts/docs.mjs"
+    },
+    {
+      "id": "LOP-MOD-0004",
+      "status": "active",
+      "label": "scripts/prepare-dictionary.mjs"
+    },
+    {
+      "id": "LOP-MOD-0005",
+      "status": "active",
+      "label": "src/app/App.jsx"
+    },
+    {
+      "id": "LOP-MOD-0006",
+      "status": "active",
+      "label": "src/app/AudioContext.jsx"
+    },
+    {
+      "id": "LOP-MOD-0007",
+      "status": "active",
+      "label": "src/app/theme.js"
+    },
+    {
+      "id": "LOP-MOD-0008",
+      "status": "active",
+      "label": "src/features/AudioTab.jsx"
+    },
+    {
+      "id": "LOP-MOD-0009",
+      "status": "active",
+      "label": "src/features/ConsoleTab.jsx"
+    },
+    {
+      "id": "LOP-MOD-0010",
+      "status": "active",
+      "label": "src/features/ProofreadingTab.jsx"
+    },
+    {
+      "id": "LOP-MOD-0011",
+      "status": "active",
+      "label": "src/features/RecordingPanel.jsx"
+    },
+    {
+      "id": "LOP-MOD-0012",
+      "status": "active",
+      "label": "src/features/TextTab.jsx"
+    },
+    {
+      "id": "LOP-MOD-0013",
+      "status": "active",
+      "label": "src/features/Waveform.jsx"
+    },
+    {
+      "id": "LOP-MOD-0014",
+      "status": "active",
+      "label": "src/features/Workspace.jsx"
+    },
+    {
+      "id": "LOP-MOD-0015",
+      "status": "active",
+      "label": "src/lib/proofreading.js"
+    },
+    {
+      "id": "LOP-MOD-0016",
+      "status": "active",
+      "label": "src/lib/segments.js"
+    },
+    {
+      "id": "LOP-MOD-0017",
+      "status": "active",
+      "label": "src/lib/whistleProofreading.js"
+    },
+    {
+      "id": "LOP-MOD-0018",
+      "status": "active",
+      "label": "src/main.jsx"
+    },
+    {
+      "id": "LOP-MOD-0019",
+      "status": "active",
+      "label": "src/services/storage.js"
+    },
+    {
+      "id": "LOP-MOD-0020",
+      "status": "active",
+      "label": "src/services/transcriber.js"
+    },
+    {
+      "id": "LOP-MOD-0021",
+      "status": "active",
+      "label": "src/services/whistleProofreader.js"
+    },
+    {
+      "id": "LOP-MOD-0022",
+      "status": "active",
+      "label": "src/state/store.js"
+    },
+    {
+      "id": "LOP-MOD-0023",
+      "status": "active",
+      "label": "vite.config.js"
+    },
+    {
+      "id": "LOP-RULE-0001",
+      "status": "active",
+      "label": "Manuelle Dokumentfassung schützen"
+    },
+    {
+      "id": "LOP-RULE-0002",
+      "status": "active",
+      "label": "Originalaudio erhalten"
+    },
+    {
+      "id": "LOP-RULE-0003",
+      "status": "active",
+      "label": "Korrekturen revisionsgebunden übernehmen"
+    },
+    {
+      "id": "LOP-RULE-0004",
+      "status": "active",
+      "label": "Oberfläche und Bedienung erhalten"
+    },
+    {
+      "id": "LOP-RULE-0005",
+      "status": "active",
+      "label": "Speicherkontrakt bewahren"
+    },
+    {
+      "id": "LOP-RULE-0006",
+      "status": "active",
+      "label": "Asynchrone Ergebnisse und Ressourcen kontrollieren"
+    },
+    {
+      "id": "LOP-TEST-0001",
+      "status": "active",
+      "label": "Reine Fachlogik"
+    },
+    {
+      "id": "LOP-TEST-0002",
+      "status": "active",
+      "label": "Dokumentationswerkzeuge"
+    },
+    {
+      "id": "LOP-TEST-0003",
+      "status": "active",
+      "label": "Bestehende Schutzregeln"
+    },
+    {
+      "id": "LOP-TEST-0004",
+      "status": "active",
+      "label": "Historische Verhaltenskonstanz"
+    },
+    {
+      "id": "LOP-TEST-0005",
+      "status": "active",
+      "label": "Build und Lieferung"
+    },
+    {
+      "id": "LOP-TEST-0006",
+      "status": "active",
+      "label": "Manuelle Browser-Abnahme"
+    },
+    {
+      "id": "LOP-FN-0107",
+      "status": "active",
+      "label": "Arbeitsfassung bearbeiten"
+    },
+    {
+      "id": "LOP-FN-0108",
+      "status": "active",
+      "label": "Arbeitsfassung zurücksetzen"
+    },
+    {
+      "id": "LOP-FN-0109",
+      "status": "active",
+      "label": "Arbeitsfassung übernehmen"
+    },
+    {
+      "id": "LOP-DOC-0018",
+      "status": "active",
+      "label": "Konzept zur pausengesteuerten Audiosegmentierung"
+    },
+    {
+      "id": "LOP-MOD-0024",
+      "status": "active",
+      "label": "Pausengesteuerte Audiosegmentierung"
+    },
+    {
+      "id": "LOP-MOD-0025",
+      "status": "active",
+      "label": "Vorbereitung und geschützte Segmenttranskription"
+    },
+    {
+      "id": "LOP-FN-0110",
+      "status": "active",
+      "label": "Energiehüllkurve kooperativ berechnen"
+    },
+    {
+      "id": "LOP-FN-0111",
+      "status": "active",
+      "label": "Pausenmittelpunkt relativ zum Segment wählen"
+    },
+    {
+      "id": "LOP-FN-0112",
+      "status": "active",
+      "label": "Originalbuffer vollständig in Pausensegmente zerlegen"
+    },
+    {
+      "id": "LOP-FN-0113",
+      "status": "active",
+      "label": "Segmentliste und harte Bereichsgrenzen prüfen"
+    },
+    {
+      "id": "LOP-FN-0114",
+      "status": "active",
+      "label": "Optionalen Segmentierungsstand kompatibel lesen"
+    },
+    {
+      "id": "LOP-FN-0115",
+      "status": "active",
+      "label": "Persistenten Segmentsicherungsstand validieren"
+    },
+    {
+      "id": "LOP-FN-0116",
+      "status": "active",
+      "label": "Segmentierungs- und Transkriptionsjob ausführen"
+    },
+    {
+      "id": "LOP-FN-0117",
+      "status": "active",
+      "label": "Jobbesitz und Segmentrevision prüfen"
+    },
+    {
+      "id": "LOP-FN-0118",
+      "status": "active",
+      "label": "Geschützten Jobfortschritt veröffentlichen"
+    },
+    {
+      "id": "LOP-FN-0119",
+      "status": "active",
+      "label": "Segmentsicherung ausdrücklich wiederherstellen"
+    },
+    {
+      "id": "LOP-ACT-0038",
+      "status": "active",
+      "label": "Audiojob mit Token starten"
+    },
+    {
+      "id": "LOP-ACT-0039",
+      "status": "active",
+      "label": "Vollständig vorbereitete Segmentliste übernehmen"
+    },
+    {
+      "id": "LOP-ACT-0040",
+      "status": "active",
+      "label": "Segmentsicherung vor Konvertierung verankern"
+    },
+    {
+      "id": "LOP-ACT-0041",
+      "status": "active",
+      "label": "Gesicherten Segmentstand wiederherstellen"
+    },
+    {
+      "id": "LOP-ACT-0042",
+      "status": "active",
+      "label": "Dekodierte Dauer der aktuellen Aufnahme übernehmen"
+    },
+    {
+      "id": "LOP-DATA-0013",
+      "status": "active",
+      "label": "Persistenter Segmentierungsstand"
+    },
+    {
+      "id": "LOP-DATA-0014",
+      "status": "active",
+      "label": "Wiederherstellbarer Segmentsicherungsstand"
+    },
+    {
+      "id": "LOP-DATA-0015",
+      "status": "active",
+      "label": "Abhängigkeiten des Audiojobs"
+    },
+    {
+      "id": "LOP-FN-0120",
+      "status": "active",
+      "label": "Segmentkorrekturen im abgeleiteten Dokument synchronisieren"
+    },
+    {
+      "id": "LOP-FN-0121",
+      "status": "active",
+      "label": "Erzeugt Cactus-kompatibles WAV/JSONL-Dateipaar aus einem Segment"
+    },
+    {
+      "id": "LOP-MOD-0026",
+      "status": "active",
+      "label": "Segmentexport als PCM-WAV und Whistle-JSONL"
+    },
+    {
+      "id": "LOP-FN-0122",
+      "status": "active",
+      "label": "Lädt WAV und JSONL eines Segments als Dateipaar herunter"
+    },
+    {
+      "id": "LOP-FN-0123",
+      "status": "active",
+      "label": "Erstellt ein ZIP mit dem vollständigen WAV/JSONL-Dateipaar"
+    },
+    {
+      "id": "LOP-FN-0124",
+      "status": "active",
+      "label": "Speichert beide Segmentdateien im gewählten Ordner oder als ZIP"
+    }
+  ]
+}

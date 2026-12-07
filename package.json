@@ -1,0 +1,44 @@
+{
+  "name": "lopsta-dicteren",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "LOPSTA Diktierstudio v003 – Browser-App mit Whistle-Rechtschreibung und KI-Interpunktion",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run docs:check && npm run test && npm run build",
+    "postinstall": "node scripts/prepare-dictionary.mjs",
+    "prepare:dictionary": "node scripts/prepare-dictionary.mjs",
+    "docs:generate": "node scripts/docs.mjs generate",
+    "docs:check": "node scripts/docs.mjs check",
+    "docs:impact": "node scripts/docs.mjs impact",
+    "docs:id": "node scripts/docs.mjs id",
+    "docs:ack": "node scripts/docs.mjs ack",
+    "baseline:check": "node scripts/docs.mjs baseline"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@huggingface/transformers": "^3.5.2",
+    "@lopsta/lopsta-guid": "file:vendor/lopsta-lopsta-guid-0.1.0.tgz",
+    "@mui/icons-material": "^7.1.0",
+    "@mui/material": "^7.1.0",
+    "@reduxjs/toolkit": "^2.8.2",
+    "dictionary-de": "3.0.0",
+    "nspell": "^2.1.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-redux": "^9.2.0"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.29.11",
+    "@vitejs/plugin-react": "^4.5.2",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

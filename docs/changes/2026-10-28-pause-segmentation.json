@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-28-pause-segmentation",
+  "summary": "Freigegebenes Konzept umgesetzt: neue Aufnahmen und Importe zunächst pending; Transkribieren bildet vollständige pausengesteuerte Segmentliste (Ziel/Fallback 25 s, Fenster 20–29 s, harte Grenze 29 s) vor Einzelinferenz. Bestehende Zeilen und Originalaudio bleiben erhalten. Segmentlokale Aktionen, Jobsperre und Ergebnisbesitz, kompatible optionale Metadaten sowie bestätigte und persistent gesicherte Altbestandsaufteilung ergänzt.",
+  "affectedIds": [
+    "LOP-ACT-0011",
+    "LOP-ACT-0012",
+    "LOP-ACT-0014",
+    "LOP-ACT-0015",
+    "LOP-ACT-0016",
+    "LOP-ACT-0017",
+    "LOP-ACT-0018",
+    "LOP-ACT-0019",
+    "LOP-ACT-0020",
+    "LOP-ACT-0021",
+    "LOP-ACT-0022",
+    "LOP-ACT-0038",
+    "LOP-ACT-0039",
+    "LOP-ACT-0040",
+    "LOP-ACT-0041",
+    "LOP-ACT-0042",
+    "LOP-CMP-0001",
+    "LOP-CMP-0002",
+    "LOP-CMP-0003",
+    "LOP-CMP-0007",
+    "LOP-DATA-0001",
+    "LOP-DATA-0004",
+    "LOP-DATA-0008",
+    "LOP-DATA-0012",
+    "LOP-DATA-0013",
+    "LOP-DATA-0014",
+    "LOP-DATA-0015",
+    "LOP-DOC-0003",
+    "LOP-DOC-0004",
+    "LOP-DOC-0005",
+    "LOP-DOC-0006",
+    "LOP-DOC-0007",
+    "LOP-DOC-0008",
+    "LOP-DOC-0009",
+    "LOP-DOC-0011",
+    "LOP-DOC-0012",
+    "LOP-DOC-0013",
+    "LOP-DOC-0016",
+    "LOP-DOC-0018",
+    "LOP-FN-0023",
+    "LOP-FN-0029",
+    "LOP-FN-0030",
+    "LOP-FN-0037",
+    "LOP-FN-0040",
+    "LOP-FN-0044",
+    "LOP-FN-0048",
+    "LOP-FN-0050",
+    "LOP-FN-0052",
+    "LOP-FN-0053",
+    "LOP-FN-0055",
+    "LOP-FN-0069",
+    "LOP-FN-0070",
+    "LOP-FN-0071",
+    "LOP-FN-0072",
+    "LOP-FN-0093",
+    "LOP-FN-0100",
+    "LOP-FN-0105",
+    "LOP-FN-0110",
+    "LOP-FN-0111",
+    "LOP-FN-0112",
+    "LOP-FN-0113",
+    "LOP-FN-0114",
+    "LOP-FN-0115",
+    "LOP-FN-0116",
+    "LOP-FN-0117",
+    "LOP-FN-0118",
+    "LOP-FN-0119",
+    "LOP-MOD-0005",
+    "LOP-MOD-0006",
+    "LOP-MOD-0008",
+    "LOP-MOD-0011",
+    "LOP-MOD-0016",
+    "LOP-MOD-0019",
+    "LOP-MOD-0020",
+    "LOP-MOD-0022",
+    "LOP-MOD-0024",
+    "LOP-MOD-0025",
+    "LOP-TEST-0001",
+    "LOP-TEST-0003"
+  ],
+  "rules": [
+    "LOP-RULE-0001",
+    "LOP-RULE-0002",
+    "LOP-RULE-0003",
+    "LOP-RULE-0004",
+    "LOP-RULE-0005",
+    "LOP-RULE-0006"
+  ],
+  "documentation": [
+    {
+      "path": "src/lib/segmentation.js",
+      "decision": "Neue reservierte IDs für RMS-Analyse und Auswahl; 20-ms-Fenster, höchster Kanal, adaptive Schwelle, Mindestpause 0,30 s, relative Suche, Gleichstände und Fallback. Original unverändert; Alt-Außengrenzen bleiben auch zwischen Samples exakt. JSDoc mit Implementierung geprüft."
+    },
+    {
+      "path": "src/services/audioJob.js",
+      "decision": "Gemeinsamer testbarer Job garantiert vollständigen Commit vor Modellstart, serielle Einzelbereiche, Token/Revision/Audio-ID/Bufferbesitz. Konvertierung sichert alte Liste synchron vor Ersatz. Fehler und Wiederholungen geprüft."
+    },
+    {
+      "path": "src/lib/segments.js",
+      "decision": "Präzise Zeiten, 29-s-Validator/Verbinden, gültige kurze Reste, Metadaten- und Sicherungsnormalisierung. Bestehende IDs erhalten."
+    },
+    {
+      "path": "src/state/store.js",
+      "decision": "Pending/ready/legacy, monotone Revision, Sperren einschließlich Undo, atomare Vorbereitung und Sicherungsrestore; Regeln 1–3 der bestehenden Reducer weiterhin berücksichtigt."
+    },
+    {
+      "path": "src/app/AudioContext.jsx",
+      "decision": "Provider besitzt Ressourcenepoche/Bufferidentität, gemeinsamer Job, Altbestandsdialog und Sicherungsrestore. Keine Änderung der Modellgewichte oder des Original-Blobs durch Segmentaktionen."
+    },
+    {
+      "path": "src/app/App.jsx",
+      "decision": "Autosave umfasst optionale Felder und präzise Dauer. Ungültige Audio-Metadaten verhindern Überschreiben; bestätigter Neustart aktiviert Autosave wieder."
+    },
+    {
+      "path": "src/services/transcriber.js",
+      "decision": "Pro geprüftem Segment genau ein Aufruf, inklusive kurzer Reste. Die frühere unsichtbare 25-s-Blockschleife entfällt. Modellwahl bleibt unverändert."
+    },
+    {
+      "path": "src/contracts.js",
+      "decision": "Zeitpräzision, flüchtige Jobfelder und optionale SegmentationState/SegmentBackup/AudioJobOptions gemeinsam mit Code dokumentiert."
+    },
+    {
+      "path": "src/services/storage.js",
+      "decision": "Speicherschlüssel und Schema 2 bleiben erhalten; optionale Vorbereitung/Sicherung werden gespeichert, keine flüchtigen Jobfelder."
+    },
+    {
+      "path": "src/features/AudioTab.jsx",
+      "decision": "Bestehende Zeilenoptik erhalten. Pending-Hinweis, Sperren, Sicherungsbutton und harte Grenzprüfung ergänzt. Nur explizites Verbinden betrifft zwei unmittelbare Nachbarn bis zusammen 29 s."
+    },
+    {
+      "path": "src/features/RecordingPanel.jsx",
+      "decision": "Beide Startwege nutzen denselben Job; pending ohne Listeneinträge ist startfähig, Fortschritt unterscheidet Analyse und Erkennung."
+    },
+    {
+      "path": "docs/PROTECTION_RULES.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/WORKFLOWS.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/DATA_AND_STORAGE.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/UI_CONTRACT.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/KNOWN_LIMITATIONS.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/SEGMENTATION_CONCEPT.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "README.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/ARCHITEKTUR.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "docs/ABNAHME.md",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "public/help/hilfe.html",
+      "decision": "Betroffene Abschnitte gezielt fortgeschrieben: tatsächlicher Vorbereitungs-/Inferenzablauf, 25/29-s-Regeln, lokale Bearbeitung, Persistenz/Altbestand, Prüfnachweise und Grenzen. Konzept-Ist-Befund historisch eingeordnet; ADR-008 ergänzt. Keine pauschale Modell-/Hörabnahme behauptet."
+    },
+    {
+      "path": "tests/segments.test.js",
+      "decision": "Synthetische Signale/Grenzfälle im vorhandenen TEST-0001-Fingerabdruck erweitert; keine echten Aufnahmen."
+    },
+    {
+      "path": "tests/protection.test.js",
+      "decision": "Vorhandene TEST-0003-Zuordnung um Orchestrierung, Sperren, Stale-Ergebnisse, Sicherung, Fehler und Persistenz ergänzt."
+    },
+    {
+      "path": "docs/registry.json",
+      "decision": "Neue IDs ausschließlich über docs:id reserviert, anschließend aktiviert. Bestehende Identitäten erhalten."
+    },
+    {
+      "path": "docs/generated/code-index.json",
+      "decision": "Ausschließlich per docs:generate neu erzeugt: 211 Einträge in 25 Modulen. Historische docs/baseline-Dateien nicht bearbeitet."
+    }
+  ],
+  "verification": [
+    {
+      "check": "Inhaltliche Quellprüfung und docs:impact",
+      "result": "Betroffene Reducer, Provider, Service-/UI-Aufrufwege, Datenverträge und Schutzregeln geprüft. Impact-IDs einschließlich äußerer Module, Komponenten und vorhandener Testzuordnungen in affectedIds übernommen. Dokumentationsprüfung meldete vor Bestätigung ausschließlich ausstehendes Review."
+    },
+    {
+      "check": "npm test",
+      "result": "54/54 Tests bestanden. Darunter relative Pause bei 24/50 s, Stille/Rauschen/Kanalphasen, Grenzfälle und Sampleraten, genaue nicht samplegebundene Altgrenzen, vollständige Liste vor Modelladapter, Wiederholung, Einzellokalität, manueller Textschutz, Mutation-/Undo-Sperre, stale Analyse/Inferenz nach Reset, Analyse-/Modell-/Speicherfehler, Altbestandssicherung und Wiederherstellung."
+    },
+    {
+      "check": "Browserprüfung http://127.0.0.1:5178 mit temporärem synthetischem Modelladapter",
+      "result": "Synthetische 65-s-WAV importiert. Pending mit vollständiger Wellenform und leerer Liste sichtbar. Linker Startbutton bildet drei bestehende Zeilen: 0–24, 24–50, 50–65 s. Adapter empfängt entsprechend 384000/416000/240000 Samples bei 16 kHz. Editor lehnt 30-s-Bereich ab. Textänderung nur in Segment 2; Einzeltranskription von Segment 1 lässt diesen Text erhalten. Undo/Mutationen und Sitzung/Import während Job gesperrt. Alle transkribieren funktioniert und schützt manuellen Haupttext. Reload restauriert drei Segmente und Audio. Löschen von Segment 3 ergibt zwei, Undo wieder drei. Desktop-Screenshot gespeichert. Kein echtes Modell heruntergeladen; Adapter nur im temporären Testserver, nicht im Projektcode."
+    },
+    {
+      "check": "Browser-Testumgebung",
+      "result": "Erster Fixtureimport aus kurzlebigem Sandbox-Temp schlug nachvollziehbar fehl; danach aus Projekt-Testdatei erfolgreich. Sandbox-Vite/Build scheiterte an EPERM realpath; lokaler Testserver außerhalb Sandbox erfolgreich. Regulärer Server auf 5177 nutzt echte unveränderte Modellkonfiguration."
+    },
+    {
+      "check": "Nicht ausgeführte Prüfungen",
+      "result": "Keine echte Mikrofonaufnahme, Hörprüfung oder tatsächliche Whisper-Inferenz. Altbestandsdialog/Sicherungsrestore im Browser, künstlich verzögertes Provider-Restore/Unmount, umfassende Tastatur-/Fokus- und 700-px-Abnahme nicht durchgeführt; Altbestand/Jobrennen sind auf Logik-/Reducer-Ebene synthetisch getestet, Provider-Restore zusätzlich quellgeprüft. Keine vollständige manuelle Gesamtabnahme behauptet."
+    },
+    {
+      "check": "npm run docs:generate",
+      "result": "Erfolgreich: 211 Einträge in 25 Modulen. Keine Struktur-/JSDocfehler; vor ack ausschließlich erwartete offene Reviews."
+    },
+    {
+      "check": "npm run check",
+      "result": "Erfolgreich mit Exitcode 0 außerhalb Sandbox nach deren EPERM-realpath-Fehler: docs:check bestätigt 211 Einträge ohne offene Reviews; 54/54 Tests bestanden; Vite-Produktionsbuild mit 1018 Modulen erfolgreich. Keine Modellgewichte heruntergeladen. Nach Ergebnisfortschreibung erneutes docs:ack/docs:check."
+    },
+    {
+      "check": "Abschluss der Testumgebung",
+      "result": "Temporären Modelladapter-Testserver beendet und synthetische WAV aus Projektwurzel entfernt. Screenshot bleibt als Nachweis. Reguläre App auf Port 5177 in neuem Tab erfolgreich geladen; Testadapter ist weder im Produktionsbuild noch in Projektquellen enthalten. Alter Fehlerseitentab ließ sich wegen Browser-URL-Policy nicht mehr steuern."
+    }
+  ]
+}

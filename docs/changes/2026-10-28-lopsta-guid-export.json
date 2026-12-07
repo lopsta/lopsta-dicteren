@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-28-lopsta-guid-export",
+  "summary": "Vorläufige UUID-Dateinamen des Segmentexports durch das vom Benutzer bereitgestellte lopstaGUID-Format ersetzt. Generator und Validator stammen aus dem unveränderten lokalen npm-Paket @lopsta/lopsta-guid 0.1.0.",
+  "affectedIds": [
+    "LOP-CMP-0003",
+    "LOP-DOC-0004",
+    "LOP-DOC-0006",
+    "LOP-DOC-0011",
+    "LOP-FN-0121",
+    "LOP-FN-0122",
+    "LOP-MOD-0008",
+    "LOP-MOD-0026",
+    "LOP-TEST-0001",
+    "LOP-TEST-0005"
+  ],
+  "rules": ["LOP-RULE-0002", "LOP-RULE-0004", "LOP-RULE-0006"],
+  "documentation": [
+    {"path":"vendor/lopsta-lopsta-guid-0.1.0.tgz","decision":"Unverändertes vom Benutzer verlinktes Paket lokal eingebunden; SHA-256 1305E607AFB394BAB6A93F37BEACE21A3C98CACB9C2C811FA2CF9A061CD1D588. Keine Generatorimplementierung kopiert."},
+    {"path":"package.json","decision":"Dateiabhängigkeit für das bereitgestellte Paket statt einer nicht allgemein erreichbaren lokalen Registry aufgenommen."},
+    {"path":"package-lock.json","decision":"Integritäts- und Auflösungseintrag für das lokale Paket mit npm installiert."},
+    {"path":"src/features/AudioTab.jsx","decision":"Exportstamm wird nun mit createLopstaGuid erzeugt; restliche Segmentbedienung bleibt erhalten."},
+    {"path":"src/lib/segmentExport.js","decision":"isLopstaGuid validiert den exakten Formatvertrag vor Erzeugung des WAV-/JSONL-Paars."},
+    {"path":"tests/segments.test.js","decision":"Gültige Referenzkennung und erzeugte Kennungen akzeptiert, RFC-UUID als Stamm abgewiesen."},
+    {"path":"docs/ARCHITECTURE.md","decision":"Lokale Paketabhängigkeit und Verzicht auf eine zweite Generatorimplementierung beschrieben."},
+    {"path":"docs/WORKFLOWS.md","decision":"Provisorische UUID-Annahme durch den tatsächlichen lopstaGUID-Formatvertrag ersetzt."},
+    {"path":"docs/TESTING.md","decision":"Formatprüfung und frische Installation des lokalen Pakets ergänzt."},
+    {"path":"docs/generated/code-index.json","decision":"Ausschließlich durch docs:generate aktualisiert; bestehende IDs erhalten."}
+  ],
+  "verification": [
+    {"check":"Verlinktes Paket in Google Drive","result":"Metadaten und Archivinhalt gelesen: @lopsta/lopsta-guid 0.1.0, README und src/index.cjs. Format ist X + 8-4-4-4-12 Zeichen aus lopstaLOPSTA0123456789 + X; Web Crypto mit Rejection Sampling."},
+    {"check":"npm test","result":"59 von 59 Tests bestanden, einschließlich Formatakzeptanz und UUID-Abweisung."},
+    {"check":"npm install ./vendor/lopsta-lopsta-guid-0.1.0.tgz --ignore-scripts --offline","result":"Paket wurde aus dem lokalen Archiv installiert und der Lockdatei hinzugefügt; Exitcode 0."},
+    {"check":"npm ci --ignore-scripts --offline","result":"Nicht vollständig möglich: bestehende Registry-Abhängigkeit yallist war nicht im Offline-Cache (ENOTCACHED). Eine spätere Offline-Installation meldete dasselbe für @babel/parser. Das bereitgestellte lopstaGUID-Paket selbst wurde lokal aufgelöst; ein frischer vollständiger Installationsnachweis steht aus."},
+    {"check":"npm run build","result":"Nach lokaler Wiederherstellung der beim Offline-Versuch entfernten vorhandenen Vite-/MUI-Dateien erfolgreich: 1022 Module transformiert. Die MUI-Dateien stammen aus dem in der Lockdatei referenzierten npm-Archiv; dessen Integrität ist dort festgelegt."},
+    {"check":"Manuelle Browser-/Audioabnahme","result":"Wie beim ursprünglichen Segmentexport noch nicht ausgeführt: zwei Downloads, Tastatur/Fokus, WAV-Wiedergabe und Browser-Mehrfachdownloadverhalten."}
+  ]
+}

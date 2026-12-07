@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-28-segment-cactus-export",
+  "summary": "Jede Segmentzeile kann ihren Audiozeitbereich als PCM-16-WAV und den gespeicherten, gegebenenfalls korrigierten Text als Cactus-Whistle-JSONL mit gemeinsamem GUID-Dateinamen exportieren. Originalaufnahme und Browserpersistenz bleiben unverändert.",
+  "affectedIds": [
+    "LOP-CMP-0003",
+    "LOP-DOC-0004",
+    "LOP-DOC-0006",
+    "LOP-DOC-0007",
+    "LOP-DOC-0011",
+    "LOP-FN-0121",
+    "LOP-FN-0122",
+    "LOP-MOD-0008",
+    "LOP-MOD-0026",
+    "LOP-TEST-0001"
+  ],
+  "rules": ["LOP-RULE-0002", "LOP-RULE-0004", "LOP-RULE-0006"],
+  "documentation": [
+    {"path":"src/lib/segmentExport.js","decision":"Neue Modul- und Funktions-ID über docs:id reserviert und aktiviert; JSDoc beschreibt PCM-WAV, Cactus-Felder, Grenzen und Originalschutz."},
+    {"path":"src/features/AudioTab.jsx","decision":"Bestehende Segmentzeile um einen Tastatur-Exportknopf erweitert; Dateipaar nutzt den aktuellen Segmenttext und denselben Kennungsstamm."},
+    {"path":"tests/segments.test.js","decision":"Synthetischer Stereobuffer und Unicode-Text prüfen Header, Daten, relative Referenz, Originalschutz und Cactus-Ablehnungsgrenzen."},
+    {"path":"docs/ARCHITECTURE.md","decision":"Datenfluss und Zuständigkeit des lokalen Exports ergänzt."},
+    {"path":"docs/WORKFLOWS.md","decision":"Exportablauf und Trennung vom manuell bearbeiteten Gesamttext ergänzt; mangels vorliegender lopstaGUID-Definition den angenommenen Stamm lopsta-<UUIDv4> ausdrücklich markiert."},
+    {"path":"docs/UI_CONTRACT.md","decision":"Neuen Knopf, Sperren und Ablagehinweis beschrieben."},
+    {"path":"docs/TESTING.md","decision":"Automatische und manuelle Prüfungen des neuen Audio-/UI-Ablaufs ergänzt."},
+    {"path":"docs/registry.json","decision":"Drei reservierte IDs nach Quellimplementierung aktiviert; bestehende IDs unverändert."},
+    {"path":"docs/generated/code-index.json","decision":"Ausschließlich durch docs:generate aktualisiert: 215 Einträge in 26 Modulen."}
+  ],
+  "verification": [
+    {"check":"Cactus-Primärquelle https://www.cactuscompute.com/blog/finetuning-whistle","result":"Datenformat mit audio als relativem WAV-Pfad, text, language und Ausschluss von Clips über 30 Sekunden bzw. leeren Transkripten abgeglichen."},
+    {"check":"npm test","result":"58 von 58 Tests bestanden; die zwei neuen Tests prüfen WAV/JSONL und ungültige Segmente."},
+    {"check":"npm run build","result":"Mit freigegebenem Dateizugriff erfolgreich, 1019 Module transformiert. Der Sandbox-Lauf scheiterte zuvor an EPERM beim Vite-realpath von src/main.jsx."},
+    {"check":"Manuelle Browser-/Audioabnahme","result":"Noch nicht ausgeführt: Zwei Downloads, Tastatur/Fokus, WAV-Wiedergabe und Sperren müssen im Browser geprüft werden; kein echter Aufnahme- oder Modelltest."}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "changeId": "2026-10-25-inline-help-links",
+  "summary": "Nutzerkorrektur: Fußleiste einzeilig, Hinweis links und Hilfe/Kontakt unmittelbar vor Beispieltext rechts.",
+  "affectedIds": [
+    "LOP-CMP-0008",
+    "LOP-MOD-0012",
+    "LOP-DOC-0007",
+    "LOP-DOC-0011"
+  ],
+  "rules": [
+    "LOP-RULE-0004",
+    "LOP-RULE-0005"
+  ],
+  "documentation": [
+    {
+      "path": "src/features/TextTab.jsx",
+      "decision": "Layout und Komponenten-JSDoc gemeinsam aktualisiert. Bestehende Links und Handler erhalten; Hinweis darf schrumpfen, Aktionen bleiben ohne Umbruch. Keine Speicheränderung."
+    },
+    {
+      "path": "docs/UI_CONTRACT.md",
+      "decision": "Einzeilige Fußleiste und Reihenfolge gemäß Nutzerkorrektur dokumentiert."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "decision": "Abnahmefall für einzeilige Fußleiste und 700-px-Fenster angepasst."
+    }
+  ],
+  "verification": [
+    {
+      "check": "Quellprüfung und docs:generate / docs:impact",
+      "result": "Vier betroffene IDs geprüft; nur Anordnung und zugehörige Dokumentation geändert, keine neuen IDs. Linkziele und Beispieltext-Handler erhalten."
+    },
+    {
+      "check": "Manuelle Browser-/Tastaturabnahme",
+      "result": "Nicht ausgeführt. Im vorigen Durchlauf blockierte Computer Use den lokalen Browser wegen fehlender URL-Policy-Unterstützung; keine visuelle Abnahme behauptet. Audioabläufe nicht erneut geprüft, keine Audioänderung."
+    },
+    {
+      "check": "npm run check",
+      "result": "Erfolgreich mit erweitertem Dateizugriff: 191 Dokumentationseinträge geprüft, 35/35 Tests bestanden, Produktionsbuild mit 1016 Modulen erfolgreich."
+    }
+  ]
+}

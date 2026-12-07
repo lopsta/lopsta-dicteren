@@ -1,0 +1,142 @@
+[
+  {
+    "path": "src/main.jsx",
+    "sha256": "752c086791df3dd0ac541dd9670826388e4fcf3b98247304dc0a385dfd03a479"
+  },
+  {
+    "path": "src/app/App.jsx",
+    "sha256": "b2de4837cf32a28836b8f730a1b92eef28a4f5ba0cea0af3b99b5c38bd855907"
+  },
+  {
+    "path": "src/app/AudioContext.jsx",
+    "sha256": "82a141748b0bace0a770e21fba02e87a2e918786abbfb0761c88a7bc142c41f7"
+  },
+  {
+    "path": "src/app/theme.js",
+    "sha256": "081ccfa806101e17d16e719eabf6f04ef4ed45695fce6024fea045cb1d6597f4"
+  },
+  {
+    "path": "src/features/AudioTab.jsx",
+    "sha256": "7fb17f6b4ee5bd0bd6a7b1a43e7217fc36fac091955698be768ff06bb35b728b"
+  },
+  {
+    "path": "src/features/ConsoleTab.jsx",
+    "sha256": "e6e14839a02996473b3eaa6afdc87ddc2291fa619ed97255b6ef62792247bc64"
+  },
+  {
+    "path": "src/features/ProofreadingTab.jsx",
+    "sha256": "c7104ec0c2dbbecac6ad33ffae093d1fa9a8f1066306e3e047907b00fb47ff24"
+  },
+  {
+    "path": "src/features/RecordingPanel.jsx",
+    "sha256": "066a92d9fbceec621a4818968d34fe005be125a293f08c6e5a619c93b060ee5e"
+  },
+  {
+    "path": "src/features/TextTab.jsx",
+    "sha256": "1d8c59661a878df0ee82b1e550f29a973bf460167e53908bd7921a56d3b216f8"
+  },
+  {
+    "path": "src/features/Waveform.jsx",
+    "sha256": "8364be341cb3045d9e86d88b8daf837f4b1fcf8d06ac57c2afc23ac4e58b5002"
+  },
+  {
+    "path": "src/features/Workspace.jsx",
+    "sha256": "b695924951de8f5a40125f371b6ef0968d134722a2dbb2c75576368ce6856ba7"
+  },
+  {
+    "path": "src/lib/proofreading.js",
+    "sha256": "4124f6df0da450566d218cfcd5ef1ddb8face1713eb8810aee941fd253b7f45a"
+  },
+  {
+    "path": "src/lib/segments.js",
+    "sha256": "139e855564f5a7933e2ddc7ff390f986ae06cf8688331035ffca1d90b04c43fd"
+  },
+  {
+    "path": "src/lib/whistleProofreading.js",
+    "sha256": "a2e58c8e3c74c6980e01c31d7af50ef070a40e27197be8663f6204304a294a99"
+  },
+  {
+    "path": "src/services/storage.js",
+    "sha256": "76266f346015e7d0493e479510bd1ab3fed6405d238a2edc8fcf55041d11e7cd"
+  },
+  {
+    "path": "src/services/transcriber.js",
+    "sha256": "f3fa0903d1633aa4e7e9e78dbcd272de59e3878381862b4f9c2d5744423ec0eb"
+  },
+  {
+    "path": "src/services/whistleProofreader.js",
+    "sha256": "55d1728e52036de9f63b5d1da64a1b37ef78872953bfea5a0bc14c9675d7264c"
+  },
+  {
+    "path": "src/state/store.js",
+    "sha256": "726c6ff10008d17650a83552eb5c7fb808be9c2951c4406530b8ea0260b1949f"
+  },
+  {
+    "path": "tests/proofreading.test.js",
+    "sha256": "610854802cf917558d4bb719ce8cd9ec6f241d99c52b0c6c816df02c7a9e6d66"
+  },
+  {
+    "path": "tests/segments.test.js",
+    "sha256": "87295e1a4ecbf809ac55d2afff8a36160ccb6d614a163e5bc4a2bd379287b370"
+  },
+  {
+    "path": "tests/whistleProofreading.test.js",
+    "sha256": "21f63f1a8463a8984e23112ee9ab95b01ee6d4c32a830b9bd72edba06bd38fc9"
+  },
+  {
+    "path": "scripts/prepare-dictionary.mjs",
+    "sha256": "e72235b5fa729e4e270e0bf2e4d4e810a737b551669b2ef622795b33debbe023"
+  },
+  {
+    "path": "public/dictionaries/de/index.aff",
+    "sha256": "57fdd1b16aac2131003c91e0cf2a488becb970382a402a9ce089307301cb3ef0"
+  },
+  {
+    "path": "public/dictionaries/de/index.dic",
+    "sha256": "b5c781a0cf6f285fb6b9b8ab02fbea104b987104a1efdda8a835837e89e3ec77"
+  },
+  {
+    "path": "public/dictionaries/de/README.md",
+    "sha256": "bbcad0a3069909cfccfa7260893faaa1b514154a1138587dc12a093e71db439d"
+  },
+  {
+    "path": "docs/ABNAHME.md",
+    "sha256": "9b0d7e30026a9cd39392a090b4d62e1347991d3930fb1279ca74c3a3c6efe646"
+  },
+  {
+    "path": "docs/ARCHITEKTUR.md",
+    "sha256": "f7b638eb954540500812bde34399f6f5fb545d28647614e1e758547d9e3057fd"
+  },
+  {
+    "path": "docs/VERGLEICH_V002.md",
+    "sha256": "10e6224c073cf046bcdfb00a7b447bc45b524f0aa187042311dd80e44824b60a"
+  },
+  {
+    "path": "docs/WHISTLE_INTEGRATION.md",
+    "sha256": "283303717268f458aa752b2ecb4e10f8d34e114a5c20e557bb5845b86a1dbcbc"
+  },
+  {
+    "path": "package.json",
+    "sha256": "aabf9063e6144b3508c9fbd26507e9720a4e955bfd71741a0a9f7163fa4c44e6"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "18944dd5c58aa0033b7cf24f0437c2145998fe6b907226909d1816933e1882f3"
+  },
+  {
+    "path": "index.html",
+    "sha256": "d3c671ec90112fb0a76cf18754dee7db2f71bf787d74565c2c85030afa33d5c3"
+  },
+  {
+    "path": "vite.config.js",
+    "sha256": "3ddffeb2ac14a6685b00d0389590c11d5f482e0d2bbe55c3de30ba98b131a663"
+  },
+  {
+    "path": "README.md",
+    "sha256": "24b19bd3f8e337c7469236dddcda7a970519b067dd9676930d5200163cb47e06"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "ac10ba0a2406ffe23bad69423dd453e81a34226860549d55b16895015902ed7b"
+  }
+]
